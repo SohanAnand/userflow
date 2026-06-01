@@ -1,0 +1,5 @@
+# Local tooling / editor state — not part of the prototype
+.claude/
+.gstack/
+.DS_Store
+Thumbs.db

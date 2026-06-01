@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TripSplit — Split travel expenses with friends</title>
+  <meta name="description" content="TripSplit interactive prototype — create a trip, log shared expenses, see who owes whom, and settle up." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: "#eef6ff", 100: "#d9eaff", 200: "#bcd9ff", 300: "#8ec0ff",
+              400: "#599bff", 500: "#3b76f6", 500.5: "#3b76f6", 600: "#2456db",
+              700: "#1d44b1", 800: "#1d3b8c", 900: "#1d3670"
+            }
+          },
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+  <!-- ============ Top navigation bar ============ -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 h-16 flex items-center justify-between">
+      <button id="brand-home" class="flex items-center gap-2.5 group" aria-label="Go to home">
+        <span class="grid place-items-center w-9 h-9 rounded-xl bg-brand-500 text-white shadow-sm shadow-brand-500/30 group-hover:scale-105 transition">
+          <!-- split icon -->
+          <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M7 17L17 7"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>
+        </span>
+        <span class="text-lg font-extrabold tracking-tight text-slate-900">Trip<span class="text-brand-500">Split</span></span>
+      </button>
+      <nav class="flex items-center gap-1.5 text-sm">
+        <button data-nav="home" class="px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:bg-slate-100 transition">My Trips</button>
+        <button data-nav="create" class="px-3.5 py-1.5 rounded-lg font-semibold bg-brand-500 text-white hover:bg-brand-600 shadow-sm shadow-brand-500/30 transition">+ New trip</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ App root: screens are rendered here ============ -->
+  <main id="app" class="mx-auto max-w-5xl px-4 sm:px-6 py-8 min-h-[calc(100vh-4rem-3.5rem)]"></main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 h-14 flex items-center justify-between text-xs text-slate-400">
+      <span>TripSplit — interactive prototype</span>
+      <button id="reset-data" class="hover:text-slate-600 underline-offset-2 hover:underline transition">Reset demo data</button>
+    </div>
+  </footer>
+
+  <!-- ============ Toast (confirmation feedback) ============ -->
+  <div id="toast" class="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4 opacity-0 translate-y-2 transition-all duration-300">
+    <div class="pointer-events-auto flex items-center gap-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium px-4 py-2.5 shadow-lg shadow-slate-900/20">
+      <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4 text-emerald-400" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      <span id="toast-msg">Saved</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
